@@ -111,7 +111,7 @@
       <circ-port dir="in" pin="210,420" x="100" y="210"/>
       <circ-port dir="in" pin="240,100" x="90" y="180"/>
       <circ-port dir="in" pin="240,200" x="150" y="180"/>
-      <circ-port dir="out" pin="1200,190" x="150" y="210"/>
+      <circ-port dir="out" pin="1200,190" x="120" y="220"/>
       <circ-port dir="out" pin="1220,890" x="150" y="200"/>
     </appear>
     <comp lib="0" loc="(1100,290)" name="Tunnel">
