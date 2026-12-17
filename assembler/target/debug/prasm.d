@@ -1,1 +1,0 @@
-/home/pierre/Desktop/projects/nand2parm/assembler/target/debug/prasm: /home/pierre/Desktop/projects/nand2parm/assembler/src/instructions.rs /home/pierre/Desktop/projects/nand2parm/assembler/src/main.rs /home/pierre/Desktop/projects/nand2parm/assembler/src/parser.rs
