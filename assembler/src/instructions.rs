@@ -11,8 +11,13 @@ pub enum Instruction {
     SBCS { rm: u16, rdn: u16 },
     RORS { rm: u16, rdn: u16 },
     TST { rm: u16, rdn: u16 },
+    RSBS { rd: u16, rn: u16, imm0: u16 },
     CMP { rm: u16, rdn: u16 },
+    CMN { rm: u16, rdn: u16 },
     ORRS { rm: u16, rdn: u16 },
+    MULS { rdm: u16, rn: u16 },
+    BICS { rm: u16, rdn: u16 },
+    MVNS { rm: u16, rdn: u16 },
     Unknown,
 }
 
@@ -51,8 +56,19 @@ impl FromStr for Instruction {
             "SBCS" => mnemonic = Instruction::SBCS { rm: rm, rdn: rdn },
             "RORS" => mnemonic = Instruction::RORS { rm: rm, rdn: rdn },
             "TST" => mnemonic = Instruction::TST { rm: rm, rdn: rdn },
+            "RSBS" => {
+                mnemonic = Instruction::RSBS {
+                    rd: rdn,
+                    rn: rm,
+                    imm0: 0,
+                }
+            }
             "CMP" => mnemonic = Instruction::CMP { rm: rm, rdn: rdn },
+            "CMN" => mnemonic = Instruction::CMN { rm: rm, rdn: rdn },
             "ORRS" => mnemonic = Instruction::ORRS { rm: rm, rdn: rdn },
+            "MULS" => mnemonic = Instruction::MULS { rdm: rdn, rn: rm },
+            "BICS" => mnemonic = Instruction::BICS { rm: rm, rdn: rdn },
+            "MVNS" => mnemonic = Instruction::MVNS { rm: rm, rdn: rdn },
             _ => mnemonic = Instruction::Unknown,
         }
 
