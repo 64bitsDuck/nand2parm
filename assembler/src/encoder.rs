@@ -1,6 +1,7 @@
 use crate::instructions::Instruction;
 
 const DATA_PROCESSING_NIBBLE: u16 = 0b010000;
+const SHIFT_ADD_SUB_MOVE_NIBBLE: u16 = 0b00;
 
 type ByteCode = u16;
 
@@ -16,13 +17,13 @@ impl Encoder {
             Instruction::XOR { rm, rdn } => {
                 bytecode = DATA_PROCESSING_NIBBLE << 10 | 0b0001 << 6 | rm << 3 | rdn
             }
-            Instruction::LSLS { rm, rdn } => {
+            Instruction::LSLSReg { rm, rdn } => {
                 bytecode = DATA_PROCESSING_NIBBLE << 10 | 0b0010 << 6 | rm << 3 | rdn
             }
-            Instruction::LSRS { rm, rdn } => {
+            Instruction::LSRSReg { rm, rdn } => {
                 bytecode = DATA_PROCESSING_NIBBLE << 10 | 0b0011 << 6 | rm << 3 | rdn
             }
-            Instruction::ASRS { rm, rdn } => {
+            Instruction::ASRSReg { rm, rdn } => {
                 bytecode = DATA_PROCESSING_NIBBLE << 10 | 0b0100 << 6 | rm << 3 | rdn
             }
             Instruction::ADCS { rm, rdn } => {
@@ -40,7 +41,7 @@ impl Encoder {
             Instruction::RSBS { rd, rn, .. } => {
                 bytecode = DATA_PROCESSING_NIBBLE << 10 | 0b1001 << 6 | rn << 3 | rd
             }
-            Instruction::CMP { rm, rdn } => {
+            Instruction::CMPReg { rm, rdn } => {
                 bytecode = DATA_PROCESSING_NIBBLE << 10 | 0b1010 << 6 | rm << 3 | rdn
             }
             Instruction::CMN { rm, rdn } => {

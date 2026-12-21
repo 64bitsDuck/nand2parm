@@ -2,17 +2,30 @@ use std::str::FromStr;
 
 #[derive(Debug)]
 pub enum Instruction {
+    // Shift, add, sub, mov instructions
+    LSLSImm { rd: u16, rn: u16, imm5: u16 },
+    LSRSImm { rd: u16, rn: u16, imm5: u16 },
+    ASRSImm { rd: u16, rn: u16, imm5: u16 },
+    ADDSReg { rd: u16, rn: u16, rm: u16 },
+    SUBSReg { rd: u16, rn: u16, rm: u16 },
+    ADDSImm { rd: u16, rn: u16, imm3: u16 },
+    SUBSImm { rd: u16, rn: u16, imm3: u16 },
+    MOVS { rd: u16, imm8: u16 },
+    CMPImm { rd: u16, imm8: u16 },
+    ADDSImm8 { rdn: u16, imm8: u16 },
+    SUBSImm8 { rdn: u16, imm8: u16 },
+    // Data processing instructions
     AND { rm: u16, rdn: u16 },
     XOR { rm: u16, rdn: u16 },
-    LSLS { rm: u16, rdn: u16 },
-    LSRS { rm: u16, rdn: u16 },
-    ASRS { rm: u16, rdn: u16 },
+    LSLSReg { rm: u16, rdn: u16 },
+    LSRSReg { rm: u16, rdn: u16 },
+    ASRSReg { rm: u16, rdn: u16 },
     ADCS { rm: u16, rdn: u16 },
     SBCS { rm: u16, rdn: u16 },
     RORS { rm: u16, rdn: u16 },
     TST { rm: u16, rdn: u16 },
     RSBS { rd: u16, rn: u16, imm0: u16 },
-    CMP { rm: u16, rdn: u16 },
+    CMPReg { rm: u16, rdn: u16 },
     CMN { rm: u16, rdn: u16 },
     ORRS { rm: u16, rdn: u16 },
     MULS { rdm: u16, rn: u16 },
@@ -49,9 +62,9 @@ impl FromStr for Instruction {
         match mnemonic_str.as_str() {
             "AND" => mnemonic = Instruction::AND { rm: rm, rdn: rdn },
             "XOR" => mnemonic = Instruction::XOR { rm: rm, rdn: rdn },
-            "LSLS" => mnemonic = Instruction::LSLS { rm: rm, rdn: rdn },
-            "LSRS" => mnemonic = Instruction::LSRS { rm: rm, rdn: rdn },
-            "ASRS" => mnemonic = Instruction::ASRS { rm: rm, rdn: rdn },
+            "LSLS" => mnemonic = Instruction::LSLSReg { rm: rm, rdn: rdn },
+            "LSRS" => mnemonic = Instruction::LSRSReg { rm: rm, rdn: rdn },
+            "ASRS" => mnemonic = Instruction::ASRSReg { rm: rm, rdn: rdn },
             "ADCS" => mnemonic = Instruction::ADCS { rm: rm, rdn: rdn },
             "SBCS" => mnemonic = Instruction::SBCS { rm: rm, rdn: rdn },
             "RORS" => mnemonic = Instruction::RORS { rm: rm, rdn: rdn },
@@ -63,7 +76,7 @@ impl FromStr for Instruction {
                     imm0: 0,
                 }
             }
-            "CMP" => mnemonic = Instruction::CMP { rm: rm, rdn: rdn },
+            "CMP" => mnemonic = Instruction::CMPReg { rm: rm, rdn: rdn },
             "CMN" => mnemonic = Instruction::CMN { rm: rm, rdn: rdn },
             "ORRS" => mnemonic = Instruction::ORRS { rm: rm, rdn: rdn },
             "MULS" => mnemonic = Instruction::MULS { rdm: rdn, rn: rm },
