@@ -54,19 +54,19 @@ impl FromStr for Instruction {
         let mnemonic_str = parts[0].to_uppercase();
         let mnemonic;
 
-        let mut rdn_str = parts[1].replace(",", "");
-        let mut rm_str = parts[2].replace(",", "");
-        rm_str = rm_str
+        let rdn_str = parts[1]
+            .replace(",", "")
             .strip_prefix("r")
-            .expect("idk bro why would this not work")
+            .ok_or(ParseInstructionError)?
             .to_string();
-        rdn_str = rdn_str
+        let rm_str = parts[2]
+            .replace(",", "")
             .strip_prefix("r")
-            .expect("idk bro why would this not work")
+            .ok_or(ParseInstructionError)?
             .to_string();
 
-        let rm = rm_str.parse::<u16>().map_err(|_| ParseInstructionError)?;
         let rdn = rdn_str.parse::<u16>().map_err(|_| ParseInstructionError)?;
+        let rm = rm_str.parse::<u16>().map_err(|_| ParseInstructionError)?;
 
         match mnemonic_str.as_str() {
             "AND" => mnemonic = Instruction::AND { rm: rm, rdn: rdn },
