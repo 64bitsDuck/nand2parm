@@ -1,6 +1,12 @@
 use std::str::FromStr;
 
 #[derive(Debug)]
+pub struct Address {
+    sp: u16,
+    offset: Option<u16>,
+}
+
+#[derive(Debug)]
 pub enum Instruction {
     // Shift, add, sub, mov instructions
     LSLSImm { rd: u16, rn: u16, imm5: u16 },
@@ -31,6 +37,9 @@ pub enum Instruction {
     MULS { rdm: u16, rn: u16 },
     BICS { rm: u16, rdn: u16 },
     MVNS { rm: u16, rdn: u16 },
+    // Load/Store instructions
+    STR { rt: u16, addr: Address },
+    LDR { rt: u16, addr: Address },
     Unknown,
 }
 
