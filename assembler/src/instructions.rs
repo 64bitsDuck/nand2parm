@@ -40,6 +40,12 @@ pub enum Instruction {
     // Load/Store instructions
     STR { rt: u16, addr: Address },
     LDR { rt: u16, addr: Address },
+    // Misc
+    ADDSp { sp: Option<u16>, offset: u16 },
+    SUBSp { sp: Option<u16>, offset: u16 },
+    // Conditional
+    BConditional(u16),
+    BUnconditional,
     Unknown,
 }
 
