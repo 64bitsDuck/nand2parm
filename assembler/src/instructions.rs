@@ -57,7 +57,7 @@ impl FromStr for Instruction {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let parts: Vec<&str> = s.split(' ').collect();
-        let mnemonic_str = parts[0].to_uppercase();
+        let mnemonic_str = parts[0].to_lowercase();
         let mnemonic;
 
         let rdn_str = parts[1]
@@ -75,28 +75,28 @@ impl FromStr for Instruction {
         let rm = rm_str.parse::<u16>().map_err(|_| ParseInstructionError)?;
 
         match mnemonic_str.as_str() {
-            "AND" => mnemonic = Instruction::AND { rm: rm, rdn: rdn },
-            "XOR" => mnemonic = Instruction::XOR { rm: rm, rdn: rdn },
-            "LSLS" => mnemonic = Instruction::LSLSReg { rm: rm, rdn: rdn },
-            "LSRS" => mnemonic = Instruction::LSRSReg { rm: rm, rdn: rdn },
-            "ASRS" => mnemonic = Instruction::ASRSReg { rm: rm, rdn: rdn },
-            "ADCS" => mnemonic = Instruction::ADCS { rm: rm, rdn: rdn },
-            "SBCS" => mnemonic = Instruction::SBCS { rm: rm, rdn: rdn },
-            "RORS" => mnemonic = Instruction::RORS { rm: rm, rdn: rdn },
-            "TST" => mnemonic = Instruction::TST { rm: rm, rdn: rdn },
-            "RSBS" => {
+            "and" => mnemonic = Instruction::AND { rm: rm, rdn: rdn },
+            "xor" => mnemonic = Instruction::XOR { rm: rm, rdn: rdn },
+            "lsls" => mnemonic = Instruction::LSLSReg { rm: rm, rdn: rdn },
+            "lsrs" => mnemonic = Instruction::LSRSReg { rm: rm, rdn: rdn },
+            "asrs" => mnemonic = Instruction::ASRSReg { rm: rm, rdn: rdn },
+            "adcs" => mnemonic = Instruction::ADCS { rm: rm, rdn: rdn },
+            "sbcs" => mnemonic = Instruction::SBCS { rm: rm, rdn: rdn },
+            "rors" => mnemonic = Instruction::RORS { rm: rm, rdn: rdn },
+            "tst" => mnemonic = Instruction::TST { rm: rm, rdn: rdn },
+            "rsbs" => {
                 mnemonic = Instruction::RSBS {
                     rd: rdn,
                     rn: rm,
                     imm0: 0,
                 }
             }
-            "CMP" => mnemonic = Instruction::CMPReg { rm: rm, rdn: rdn },
-            "CMN" => mnemonic = Instruction::CMN { rm: rm, rdn: rdn },
-            "ORRS" => mnemonic = Instruction::ORRS { rm: rm, rdn: rdn },
-            "MULS" => mnemonic = Instruction::MULS { rdm: rdn, rn: rm },
-            "BICS" => mnemonic = Instruction::BICS { rm: rm, rdn: rdn },
-            "MVNS" => mnemonic = Instruction::MVNS { rm: rm, rdn: rdn },
+            "cmp" => mnemonic = Instruction::CMPReg { rm: rm, rdn: rdn },
+            "cmn" => mnemonic = Instruction::CMN { rm: rm, rdn: rdn },
+            "orrs" => mnemonic = Instruction::ORRS { rm: rm, rdn: rdn },
+            "muls" => mnemonic = Instruction::MULS { rdm: rdn, rn: rm },
+            "bics" => mnemonic = Instruction::BICS { rm: rm, rdn: rdn },
+            "mvns" => mnemonic = Instruction::MVNS { rm: rm, rdn: rdn },
             _ => mnemonic = Instruction::Unknown,
         }
 
